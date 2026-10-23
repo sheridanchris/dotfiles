@@ -17,6 +17,7 @@
     "application/vnd.oasis.opendocument.text" = "libreoffice-writer.desktop";
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document" = "libreoffice-writer.desktop";
     "application/msword" = "libreoffice-writer.desktop";
+    "inode/directory" = "org.gnome.Nautilus.desktop";
   };
 
   home-manager.users.${username} = {

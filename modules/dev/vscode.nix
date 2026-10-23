@@ -17,12 +17,17 @@
         "FSharp.inlayHints.parameterNames" = false;
         "FSharp.inlayHints.typeAnnotations" = false;
         "FSharp.pipelineHints.enabled" = false;
+
+        "editor.fontFamily" = "CommitMono";
+
+        "workbench.colorTheme" = "Catppuccin Mocha";
+        "workbench.iconTheme" = "vscode-icons";
       };
     };
-    stylix.targets.vscode = {
-      enable = true;
-      colors.enable = true;
-      fonts.enable = true;
-    };
+    # stylix.targets.vscode = {
+    #   enable = true;
+    #   colors.enable = true;
+    #   fonts.enable = true;
+    # };
   };
 }

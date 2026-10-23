@@ -37,8 +37,9 @@
     stylix.autoEnable = false;
 
     # https://github.com/tinted-theming/schemes/tree/spec-0.11/base16
-    #stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
-    stylix.base16Scheme = ../../themes/chalk.yaml;
+    # stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
+    # stylix.base16Scheme = ../../themes/chalk.yaml;
+    stylix.base16Scheme = ../../themes/catppuccin-mocha.yaml;
 
     stylix.fonts = {
       monospace = {
