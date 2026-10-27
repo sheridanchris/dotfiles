@@ -1,9 +1,15 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: {
   programs.gamescope.enable = true;
+  programs.gamemode.enable = true;
   programs.steam = {
     enable = true;
     extraCompatPackages = with pkgs; [
       proton-ge-bin
+      inputs.proton-cachyos.packages.${pkgs.system}.default
     ];
   };
   environment.systemPackages = with pkgs; [
@@ -23,6 +29,8 @@
     })
 
     azahar
+    heroic
+    lutris
     protonup-qt
     protontricks
   ];
