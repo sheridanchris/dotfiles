@@ -1,6 +1,5 @@
 {
   pkgs,
-  config,
   lib,
   username,
   ...
@@ -18,18 +17,14 @@
       settings.mainBar = {
         layer = "top";
         position = "top";
-
-        height = 38;
+        height = 22;
         spacing = 0;
         fixed-center = true;
 
-        margin-top = 8;
-        margin-bottom = 0;
-        margin-left = 12;
-        margin-right = 12;
-
         modules-left = [
+          "custom/launcher"
           "hyprland/workspaces"
+          "hyprland/window"
         ];
 
         modules-center = [
@@ -43,44 +38,53 @@
           "wireplumber"
         ];
 
+        "custom/launcher" = {
+          format = "::";
+          tooltip = false;
+          on-click = "${pkgs.fuzzel}/bin/fuzzel";
+        };
+
         "hyprland/workspaces" = {
           format = "{icon}";
           on-click = "activate";
           sort-by-number = true;
+          all-outputs = false;
 
-          format-icons = {
-            active = "●";
-            default = "●";
-            empty = "●";
-            urgent = "●";
-          };
+          format-icons = builtins.listToAttrs (
+            builtins.genList (i: {
+              name = toString (i + 1);
+              value = toString (lib.mod i 5 + 1);
+            })
+            30
+          );
 
-          persistent-workspaces = {
-            "*" = 5;
-          };
+          persistent-workspaces."*" = 5;
+        };
+
+        "hyprland/window" = {
+          format = "—  {}";
+          max-length = 40;
+          separate-outputs = true;
+
+          rewrite."^$" = "desktop";
         };
 
         clock = {
           interval = 60;
-          format = "󰃭  {:%a, %b %d · %I:%M %p}";
+          format = "{:%d %b %I:%M %p}";
           tooltip-format = "<tt>{calendar}</tt>";
 
           calendar = {
             mode = "month";
             weeks-pos = "right";
-
-            format = {
-              months = "<b>{}</b>";
-              weekdays = "<b>{}</b>";
-              today = "<b><u>{}</u></b>";
-            };
+            format.today = "<b><u>{}</u></b>";
           };
         };
 
         cpu = {
           interval = 3;
-          format = "󰻠  {usage}%";
-          tooltip = true;
+          format = "cpu:{usage:02}%";
+          on-click = "alacritty --command btop";
 
           states = {
             warning = 70;
@@ -90,8 +94,9 @@
 
         memory = {
           interval = 5;
-          format = "󰍛  {percentage}%";
+          format = "mem:{percentage:02}%";
           tooltip-format = "{used:0.1f} / {total:0.1f} GiB";
+          on-click = "alacritty --command btop";
 
           states = {
             warning = 75;
@@ -102,18 +107,12 @@
         network = {
           interval = 5;
 
-          format-ethernet = "󰈀";
-          format-wifi = "{icon}";
-          format-disconnected = "󰖪";
-          format-linked = "󰈂";
+          format-ethernet = "net:up";
+          format-wifi = "net:up";
+          format-disconnected = "net:down";
+          format-linked = "net:link";
 
-          format-icons = [
-            "󰤯"
-            "󰤟"
-            "󰤢"
-            "󰤥"
-            "󰤨"
-          ];
+          on-click = "alacritty --command nmtui";
 
           tooltip-format-ethernet = ''
             {ifname} · {ipaddr}
@@ -133,14 +132,8 @@
         };
 
         wireplumber = {
-          format = "{icon}  {volume}%";
-          format-muted = "󰖁  Muted";
-
-          format-icons = [
-            "󰕿"
-            "󰖀"
-            "󰕾"
-          ];
+          format = "vol:{volume}%";
+          format-muted = "vol:mute";
 
           scroll-step = 5;
           max-volume = 100;
@@ -152,132 +145,82 @@
 
       style = lib.mkAfter ''
         * {
+          font-family: "JetBrainsMono Nerd Font", monospace;
+          font-size: 11px;
+          font-weight: 400;
+
           min-height: 0;
+          margin: 0;
+          padding: 0;
+
+          background: transparent;
           border: none;
+          border-radius: 0;
           box-shadow: none;
           text-shadow: none;
-          font-size: 12px;
         }
 
         window#waybar {
-          background: transparent;
-          color: @base05;
-          border: none;
-        }
-
-        window#waybar.hidden {
-          opacity: 0;
-        }
-
-        .modules-left,
-        .modules-center,
-        .modules-right {
           background: @base00;
-          border: 1px solid @base02;
-          border-radius: 12px;
-          padding: 2px 6px;
+          color: @base05;
         }
 
-        #workspaces {
-          background: transparent;
-          border: none;
-          margin: 0;
-          padding: 0 3px;
+        .modules-left {
+          padding-left: 8px;
         }
+
+        .modules-right {
+          padding-right: 8px;
+        }
+
+        #custom-launcher {
+          color: @base0D;
+          font-weight: 700;
+          padding-right: 10px;
+        }
+
+        /* Workspaces */
 
         #workspaces button {
-          background: transparent;
           color: @base05;
-
-          padding: 0 6px;
-          margin: 4px 1px;
-
-          border: none;
-          border-radius: 8px;
-
-          box-shadow: none;
-          text-shadow: none;
-
-          transition: all 180ms ease;
+          min-width: 18px;
+          padding: 0 2px;
         }
 
         #workspaces button.empty {
-          background: transparent;
           color: @base03;
         }
 
-        #workspaces button.active {
-          background: @base02;
-          color: @base0E;
-          padding: 0 12px;
+        #workspaces button.active,
+        #workspaces button.focused {
+          color: @base0D;
+          font-weight: 700;
         }
 
         #workspaces button.urgent {
-          background: transparent;
           color: @base08;
         }
 
-        #workspaces button:hover {
-          background: @base02;
-          color: @base0E;
-          box-shadow: none;
-          text-shadow: none;
+        #window {
+          color: @base04;
+          padding-left: 10px;
         }
 
         #clock {
-          background: transparent;
           color: @base05;
-
-          padding: 0 12px;
-          margin: 0;
-
-          border: none;
-          border-radius: 8px;
         }
 
         #cpu,
         #memory,
         #network,
         #wireplumber {
-          background: transparent;
-
-          padding: 0 10px;
-          margin: 3px 0;
-
-          border: none;
-          border-radius: 7px;
-
-          transition: background 150ms ease;
+          padding: 0 6px;
         }
 
-        #cpu {
-          color: @base0D;
-        }
-
-        #memory {
-          color: @base0E;
-        }
-
-        #network {
-          color: @base0B;
-        }
-
-        #wireplumber {
-          color: @base0C;
-        }
-
-        #clock:hover,
-        #cpu:hover,
-        #memory:hover,
-        #network:hover,
-        #wireplumber:hover {
-          background: @base02;
-        }
-
-        #network.disconnected,
-        #wireplumber.muted {
-          color: @base04;
-        }
+        #cpu         { color: @base0D; }
+        #memory      { color: @base0E; }
+        #network     { color: @base0B; }
+        #wireplumber { color: @base0C; }
 
         #cpu.warning,
         #memory.warning,
@@ -286,21 +229,32 @@
         }
 
         #cpu.critical,
-        #memory.critical {
+        #memory.critical,
+        #network.disconnected {
           color: @base08;
+        }
+
+        #wireplumber.muted {
+          color: @base03;
+        }
+
+        #custom-launcher:hover,
+        #workspaces button:hover,
+        #cpu:hover,
+        #memory:hover,
+        #network:hover,
+        #wireplumber:hover {
+          color: @base06;
         }
 
         tooltip {
           background: @base00;
-          color: @base05;
-
           border: 1px solid @base02;
-          border-radius: 10px;
         }
 
         tooltip label {
           color: @base05;
-          padding: 8px;
+          padding: 6px;
         }
       '';
     };
