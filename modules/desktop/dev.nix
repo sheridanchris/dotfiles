@@ -6,8 +6,16 @@
 }: {
   environment.systemPackages = with pkgs; [
     claude-code
-    inputs.nix-t3code.packages.${pkgs.stdenv.hostPlatform.system}.t3code
   ];
+
+  programs.t3code = {
+    enable = true;
+    channel = "nightly";
+    providers = [
+      "claude"
+      "codex"
+    ];
+  };
 
   home-manager.users.${username} = {
     home.sessionVariables.EDITOR = "code";

@@ -1,12 +1,20 @@
 {
   pkgs,
   inputs,
+  username,
   ...
 }: {
-  programs.gamescope.enable = true;
-  programs.gamemode.enable = true;
+  programs.gamescope = {
+    enable = true;
+    capSysNice = true;
+  };
+  programs.gamemode = {
+    enable = true;
+    enableRenice = true;
+  };
   programs.steam = {
     enable = true;
+    gamescopeSession.enable = true;
     extraCompatPackages = with pkgs; [
       proton-ge-bin
       inputs.proton-cachyos.packages.${pkgs.system}.default
@@ -18,20 +26,41 @@
         mgba
         citra
       ]))
-    (prismlauncher.override {
-      jdks = [
-        jdk8
-        jdk11
-        jdk17
-        jdk25
-        jdk
-      ];
-    })
+
+    umu-launcher
+    (bottles.override {removeWarningPopup = true;})
 
     azahar
     heroic
-    lutris
     protonup-qt
     protontricks
+
+    inputs.amethyst-mod-manager.packages.${pkgs.system}.default
+
+    python3
+    zenity
   ];
+
+  networking.hosts = {
+    "127.0.0.1 cod-assets.cdn.callofduty.com" = ["1 cod-assets.cdn.callofduty.com"];
+  };
+
+  home-manager.users.${username} = {
+    programs.prismlauncher = {
+      enable = true;
+      package = pkgs.prismlauncher.override {
+        jdks = [
+          pkgs.jdk8
+          pkgs.jdk11
+          pkgs.jdk17
+          pkgs.jdk25
+          pkgs.jdk
+        ];
+      };
+    };
+    stylix.targets.prismlauncher = {
+      enable = true;
+      colors.enable = true;
+    };
+  };
 }

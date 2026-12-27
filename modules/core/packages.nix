@@ -1,5 +1,13 @@
-{pkgs, ...}: {
-  services.mullvad-vpn.gui.enable = true;
+{
+  inputs,
+  pkgs,
+  ...
+}: {
+  services.mullvad-vpn = {
+    enable = true;
+    gui.enable = true;
+  };
+
   programs.obs-studio.enable = true;
 
   environment.systemPackages = with pkgs; [
@@ -8,7 +16,6 @@
     alejandra
     discord
     nautilus
-    kdePackages.ark
     yt-dlp
     lazydocker
     ripgrep

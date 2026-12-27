@@ -4,7 +4,8 @@
   ...
 }: {
   imports = [
-    ./niri
+    # ./niri
+    ./hyprland
   ];
 
   environment.sessionVariables = {
@@ -18,8 +19,6 @@
   environment.systemPackages = with pkgs; [
     wl-clipboard
     wbg
-    grim
-    slurp
     (pkgs.writeShellScriptBin "random-wallpaper" (builtins.readFile ../../../../scripts/random-wallpaper.sh))
   ];
 

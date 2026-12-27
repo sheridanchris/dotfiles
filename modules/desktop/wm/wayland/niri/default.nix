@@ -1,23 +1,31 @@
 {
   pkgs,
+  inputs,
   username,
   ...
-}: {
-  # TODO: Should I move something like polkit.enable = true; to the individual environments?
+}: let
+  niriPkg = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+in {
   # https://wiki.nixos.org/wiki/Niri
   environment.systemPackages = [
     pkgs.polkit_gnome
     pkgs.xwayland-satellite
+    pkgs.grim
+    pkgs.slurp
   ];
 
-  programs.niri.enable = true;
   services.gnome.gnome-keyring.enable = true;
+
+  programs.niri = {
+    enable = true;
+    package = niriPkg;
+  };
 
   services.greetd = {
     enable = true;
     settings = let
       session = {
-        command = "${pkgs.niri}/bin/niri-session";
+        command = "${niriPkg}/bin/niri-session";
         user = username;
       };
     in {

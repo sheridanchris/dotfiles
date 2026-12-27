@@ -61,7 +61,7 @@
 
     programs.carapace = {
       enable = true;
-      ignoreCase = true;
+      # ignoreCase = true;
       enableZshIntegration = true;
     };
 

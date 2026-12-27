@@ -4,6 +4,8 @@
   username,
   ...
 }: {
+  environment.systemPackages = [inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default];
+
   home-manager.users.${username} = {
     imports = [
       inputs.zen-browser.homeModules.beta

@@ -35,19 +35,19 @@
     gnome-user-docs
   ];
 
-  environment.systemPackages = with pkgs; [
-    gnomeExtensions.paperwm
-  ];
+  # environment.systemPackages = with pkgs; [
+  #   gnomeExtensions.paperwm
+  # ];
 
-  home-manager.users.${username} = {
-    dconf = {
-      settings = {
-        "org/gnome/shell" = {
-          enabled-extensions = with pkgs.gnomeExtensions; [
-            # paperwm.extensionUuid
-          ];
-        };
-      };
-    };
-  };
+  # home-manager.users.${username} = {
+  #   dconf = {
+  #     settings = {
+  #       "org/gnome/shell" = {
+  #         enabled-extensions = with pkgs.gnomeExtensions; [
+  #           paperwm.extensionUuid
+  #         ];
+  #       };
+  #     };
+  #   };
+  # };
 }

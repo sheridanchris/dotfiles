@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   username,
   ...
@@ -8,6 +9,10 @@
     mpv
     libreoffice
     calibre
+    inputs.books.packages.${pkgs.stdenv.hostPlatform.system}.default
+
+    # unar
+    kdePackages.ark
   ];
   xdg.mime.defaultApplications = {
     "image/*" = "feh.desktop";
@@ -24,8 +29,13 @@
     programs.zathura = {
       enable = true;
       options = {
-        adjust-open = "best-fit";
+        guioptions = "none";
         pages-per-row = 1;
+        page-padding = 1;
+      };
+      mappings = {
+        J = "zoom out";
+        K = "zoom in";
       };
     };
     stylix.targets.zathura = {
