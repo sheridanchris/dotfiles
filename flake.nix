@@ -30,10 +30,6 @@
       url = "github:ChrisDKN/Amethyst-Mod-Manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    books = {
-      url = "git+file:///home/christian/projects/books";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     helium = {
       url = "github:AlvaroParker/helium-nix";
       inputs.nixpkgs.follows = "nixpkgs";

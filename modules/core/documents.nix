@@ -9,16 +9,16 @@
     mpv
     libreoffice
     calibre
-    inputs.books.packages.${pkgs.stdenv.hostPlatform.system}.default
-
-    # unar
+    unar
     kdePackages.ark
+    nautilus
   ];
   xdg.mime.defaultApplications = {
     "image/*" = "feh.desktop";
     "video/*" = "mpv.desktop";
     "audio/*" = "mpv.desktop";
     "application/pdf" = "org.pwmt.zathura.desktop";
+    "application/epub+zip" = "org.pwmt.zathura.desktop";
     "application/vnd.oasis.opendocument.text" = "libreoffice-writer.desktop";
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document" = "libreoffice-writer.desktop";
     "application/msword" = "libreoffice-writer.desktop";

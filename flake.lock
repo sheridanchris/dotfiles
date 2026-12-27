@@ -126,26 +126,6 @@
         "type": "github"
       }
     },
-    "books": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797445954,
-        "narHash": "sha256-BCOLACnPyDiTbbOecw7nXrSsQ8/Q0RuTDEuAxjF1mfY=",
-        "ref": "refs/heads/master",
-        "rev": "e2f9c8104d8e4aeaeedfb7dda2d4605b992ccecd",
-        "revCount": 58,
-        "type": "git",
-        "url": "file:///home/christian/projects/books"
-      },
-      "original": {
-        "type": "git",
-        "url": "file:///home/christian/projects/books"
-      }
-    },
     "discordfetch": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -1463,7 +1443,6 @@
     "root": {
       "inputs": {
         "amethyst-mod-manager": "amethyst-mod-manager",
-        "books": "books",
         "discordfetch": "discordfetch",
         "helium": "helium",
         "home-manager": "home-manager",
