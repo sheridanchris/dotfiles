@@ -11,6 +11,13 @@ in {
     ./waybar.nix
   ];
 
+  environment.systemPackages = [
+    (pkgs.writers.writeNuBin
+      "window-switcher"
+      {}
+      (builtins.readFile ./window-switcher.nu))
+  ];
+
   # TODO: stylix
   programs.hyprland = {
     enable = true;

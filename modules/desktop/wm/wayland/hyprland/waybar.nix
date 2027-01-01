@@ -35,6 +35,7 @@
           "cpu"
           "memory"
           "network"
+          "custom/mullvad"
           "wireplumber"
         ];
 
@@ -42,6 +43,31 @@
           format = "::";
           tooltip = false;
           on-click = "${pkgs.fuzzel}/bin/fuzzel";
+        };
+
+        "custom/mullvad" = {
+          exec = "${pkgs.writeShellScript "mullvad-status" ''
+            case "$(LC_ALL=C ${pkgs.mullvad}/bin/mullvad status 2>/dev/null)" in
+              Connected*)
+                echo '{"text":"up","class":"connected"}'
+                ;;
+              Disconnected*)
+                echo '{"text":"down","class":"disconnected"}'
+                ;;
+              Connecting*|Disconnecting*)
+                echo '{"text":"wait","class":"connecting"}'
+                ;;
+              *)
+                echo '{"text":"err","class":"error"}'
+                ;;
+            esac
+          ''}";
+
+          return-type = "json";
+          interval = 3;
+          format = "vpn:{}";
+          on-click = "${pkgs.mullvad}/bin/mullvad connect";
+          on-click-right = "${pkgs.mullvad}/bin/mullvad disconnect";
         };
 
         "hyprland/workspaces" = {
@@ -255,6 +281,24 @@
         tooltip label {
           color: @base05;
           padding: 6px;
+        }
+
+        #custom-mullvad {
+          padding: 0 6px;
+          background: transparent;
+        }
+
+        #custom-mullvad.connected {
+          color: #a3be8c;
+        }
+
+        #custom-mullvad.disconnected,
+        #custom-mullvad.error {
+          color: #bf616a;
+        }
+
+        #custom-mullvad.connecting {
+          color: #ebcb8b;
         }
       '';
     };

@@ -5,10 +5,9 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
-    feh
     mpv
     libreoffice
-    calibre
+    # calibre
     unar
     kdePackages.ark
     nautilus
@@ -26,6 +25,14 @@
   };
 
   home-manager.users.${username} = {
+    stylix.targets.feh.enable = true;
+    programs.feh = {
+      enable = true;
+      keybindings = {
+        zoom_in = "plus";
+        zoom_out = "minus";
+      };
+    };
     programs.zathura = {
       enable = true;
       options = {

@@ -15,7 +15,6 @@
     pinentry-gnome3
     alejandra
     discord
-    nautilus
     yt-dlp
     lazydocker
     ripgrep

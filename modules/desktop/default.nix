@@ -6,6 +6,6 @@
     ./browser.nix
     ./term.nix
     ./gaming.nix
-    ./dev.nix
+    ./dev
   ];
 }

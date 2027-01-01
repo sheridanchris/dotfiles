@@ -4,7 +4,10 @@
   username,
   ...
 }: {
-  environment.systemPackages = [inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default];
+  environment.systemPackages = [
+    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
+    (pkgs.callPackage ../../pkgs/nyxt.nix {})
+  ];
 
   home-manager.users.${username} = {
     imports = [

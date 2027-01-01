@@ -6,7 +6,6 @@
   imports = [
     inputs.home-manager.nixosModules.home-manager
     inputs.stylix.nixosModules.stylix
-    inputs.t3code-nix.nixosModules.default
   ];
   home-manager = {
     useGlobalPkgs = true;

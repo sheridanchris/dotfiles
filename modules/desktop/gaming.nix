@@ -35,7 +35,8 @@
     protonup-qt
     protontricks
 
-    inputs.amethyst-mod-manager.packages.${pkgs.system}.default
+    amethyst-mod-manager
+    # inputs.amethyst-mod-manager.packages.${pkgs.system}.default
 
     python3
     zenity

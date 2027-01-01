@@ -18,23 +18,20 @@ hl.config({
     },
 	decoration = {
 		rounding = 4,
-		shadow = {
-			enabled = true,
-			range = 4,
-			render_power = 3,
-			color = "rgba(1a1a1aee)",
-		},
-		blur = {
-			enabled = false,
-		},
 	},
 	xwayland = {
 		force_zero_scaling = true,
 	},
+	scrolling = {
+		column_width = 0.5,
+	},
 })
 
+hl.monitor({ output = "DP-1", mode = "3440x1440@144.00", position = "1920x0", scale = 1, transform = 0 })
+hl.monitor({ output = "DP-2", mode = "1920x1080@144.00", position = "0x0", scale = 1, transform = 0 })
+
 hl.on("hyprland.start", function()
-	hl.exec_cmd("waybar &")
+	hl.exec_cmd("random-wallpaper &")
 end)
 
 hl.bind(main_mod .. " + Q", hl.dsp.window.close())
@@ -45,12 +42,6 @@ hl.bind(main_mod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(main_mod .. " + SHIFT + RETURN", hl.dsp.exec_cmd(file_manager))
 hl.bind(main_mod .. " + O", hl.dsp.exec_cmd(launcher))
 hl.bind(main_mod .. " + W", hl.dsp.exec_cmd(browser))
-
--- hl.bind(main_mod .. " + S", hl.dsp.layout("swapwithmaster"))
--- hl.bind(main_mod .. " + N", hl.dsp.layout("cyclenext"))
--- hl.bind(main_mod .. " + P", hl.dsp.layout("cycleprev"))
--- hl.bind(main_mod .. " + SHIFT + N", hl.dsp.layout("swapnext"))
--- hl.bind(main_mod .. " + SHIFT + P", hl.dsp.layout("swapprev"))
 
 hl.bind(main_mod .. " + SHIFT + mouse_up", hl.dsp.layout("move -col"))
 hl.bind(main_mod .. " + SHIFT + mouse_down", hl.dsp.layout("move +col"))
@@ -68,17 +59,48 @@ hl.bind(main_mod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
 hl.bind(main_mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(main_mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
+hl.bind(main_mod .. " + X", hl.dsp.workspace.toggle_special("magic"))
+hl.bind(main_mod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+
 -- might need one for -m window
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m region"))
 hl.bind(main_mod .. " + PRINT", hl.dsp.exec_cmd("hyprshot -m output"))
-
-hl.monitor({ output = "DP-1", mode = "3440x1440@144.000", position = "1920x0", scale = 1, transform = 0 })
-hl.monitor({ output = "DP-2", mode = "1920x1080@144.001", position = "0x0", scale = 1, transform = 0 })
-
-local numer_of_workspaces = smw.get_amount_of_workspaces()
-
-for i = 1, numer_of_workspaces do
+for i = 1, smw.get_amount_of_workspaces() do
 	local n = tostring(i)
 	hl.bind(main_mod .. " + " .. n, smw.workspace(n))
 	hl.bind(main_mod .. " + Shift + " .. n, smw.move_to_workspace_silent(n))
+end
+
+hl.bind(main_mod .. " + TAB", hl.dsp.exec_cmd("window-switcher"))
+
+-- hyprctl clients | grep -E "class"
+local full_width = {
+    "spotify",
+    "discord",
+    "zen-beta",
+    "helium",
+}
+
+for i, class in ipairs(full_width) do
+    hl.window_rule({
+        name = "full_width_" .. i,
+        match = { class = class },
+        scrolling_width = 1.0,
+    })
+end
+
+local app_monitors = {
+    { class = "emacs",    monitor = "DP-1" },
+    { class = "zen-beta", monitor = "DP-2" },
+    { class = "helium",   monitor = "DP-2" },
+	{ class = "spotify",  monitor = "DP-2" },
+	{ class = "discord",  monitor = "DP-2" },
+}
+
+for i, app in ipairs(app_monitors) do
+    hl.window_rule({
+        name = "app_monitor_" .. i,
+        match = { class = app.class },
+        monitor = app.monitor,
+    })
 end
