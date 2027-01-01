@@ -44,10 +44,5 @@ in {
     package = emacsPackage;
   };
 
-  environment.systemPackages = [
-    emacsPackage
-    pkgs.ripgrep
-    pkgs.nixd
-    pkgs.sbcl
-  ];
+  environment.systemPackages = [emacsPackage];
 }

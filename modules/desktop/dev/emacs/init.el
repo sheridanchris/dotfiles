@@ -93,7 +93,9 @@
   :custom
   (treesit-font-lock-level 4))
 
-(add-to-list 'eglot-server-programs '(nix-ts-mode . ("nixd")))
+(add-to-list 'eglot-server-programs
+             '((nix-mode nix-ts-mode) . ("nib" "lsp")))
+(add-hook 'nix-mode-hook #'eglot-ensure 90)
 (add-hook 'nix-ts-mode-hook #'eglot-ensure 90)
 
 ;;; Common Lisp
